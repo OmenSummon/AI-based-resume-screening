@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🎯 AI Resume Screening Tool</title>
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 AI Resume Screening Tool</h1>
+        <form method="POST" action="/upload">
+            <label for="job_description">📋 Job Description:</label><br>
+            <textarea name="job_description" rows="6" cols="80" required placeholder="e.g. Looking for Python developer with Django, Flask, SQL..."></textarea><br><br>
+
+            <label for="category">FilterWhere by Category (Optional):</label><br>
+            <select name="category">
+                <option value="All Categories">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <button type="submit">🔍 Screen Candidates</button>
+        </form>
+
+        {% if results %}
+        <h2>🏆 Results (Top Match First)</h2>
+        <table>
+            <tr>
+                <th>Rank</th>
+                <th>Category</th>
+                <th>Candidate</th>
+                <th>Row</th>
+                <th>Final Score</th>
+                <th>Cosine (%)</th>
+                <th>Jaccard (%)</th>
+            </tr>
+            {% for result in results %}
+            <tr class="{% if loop.index == 1 %}top-candidate{% endif %}">
+                <td>{{ loop.index }}</td>
+                <td>{{ result.category }}</td>
+                <td>{{ result.name }}</td>
+                <td>{{ result.filename }}</td>
+                <td class="score">{{ result.score }}%</td>
+                <td>{{ result.cosine }}%</td>
+                <td>{{ result.jaccard }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+    </div>
+</body>
+</html>
