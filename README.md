@@ -1,3 +1,5 @@
+View this is Code pls
+
 make sure to strucrture it perfectly else the nltk data errors will ruin ur soul
 major project/
 ├── app.py                  ← ✅ THIS FILE
